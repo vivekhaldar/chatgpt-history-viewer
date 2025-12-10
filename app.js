@@ -701,9 +701,16 @@ class ChatGPTArchive {
     findLocalFile(assetPointer, type) {
         if (!assetPointer) return null;
 
+        // Handle case where assetPointer is an object instead of string
+        let pointer = assetPointer;
+        if (typeof pointer === 'object') {
+            pointer = pointer.asset_pointer || pointer.url || JSON.stringify(pointer);
+        }
+        if (typeof pointer !== 'string') return null;
+
         // Extract file ID from sediment:// URL
         // Format: sediment://hash#file_ID#page or sediment://file_ID
-        const match = assetPointer.match(/file_[a-f0-9]+/);
+        const match = pointer.match(/file_[a-f0-9]+/);
         if (!match) return null;
 
         const fileId = match[0];
@@ -732,8 +739,15 @@ class ChatGPTArchive {
     findLocalAudioFile(assetPointer, convId) {
         if (!assetPointer) return null;
 
+        // Handle case where assetPointer is an object instead of string
+        let pointer = assetPointer;
+        if (typeof pointer === 'object') {
+            pointer = pointer.asset_pointer || pointer.url || JSON.stringify(pointer);
+        }
+        if (typeof pointer !== 'string') return null;
+
         // Extract file ID
-        const match = assetPointer.match(/file_[a-f0-9]+/);
+        const match = pointer.match(/file_[a-f0-9]+/);
         if (!match) return null;
 
         const fileId = match[0];
