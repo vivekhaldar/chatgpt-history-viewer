@@ -1,0 +1,32 @@
+# ChatGPT export data (private, don't commit)
+conversations.json
+user.json
+message_feedback.json
+shared_conversations.json
+group_chats.json
+sora.json
+shopping.json
+chat.html
+
+# Media files from export
+*.jpeg
+*.jpg
+*.png
+*.wav
+
+# Audio directories (conversation subfolders)
+*/audio/
+
+# Generated files
+file-manifest.json
+
+# User config (contains personal project names)
+project-names.json
+
+# macOS
+.DS_Store
+
+# Editor
+*.swp
+*.swo
+*~
